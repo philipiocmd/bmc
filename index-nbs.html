@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101611">
+  <title>NoteBlock Studio</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#101611;--panel:#18221b;--panel2:#1d2a20;--line:#2b3a2e;--text:#edf4ed;--muted:#91a194;--green:#9be36b;--green2:#b9f58d;--orange:#f1b36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#203325 0,transparent 35%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;min-height:100vh}.app-shell{max-width:1440px;margin:auto;padding:0 42px}.topbar{height:78px;display:flex;align-items:center;border-bottom:1px solid #ffffff12;gap:28px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.08em;font-size:14px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;background:var(--green);color:#152015;border-radius:9px;font-size:24px}.brand-accent{color:var(--green)}.brand small{font-size:9px;color:var(--muted);letter-spacing:.22em;margin-left:5px}.project-name{margin:auto;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}.project-name input{width:210px;background:transparent;border:0;color:var(--text);font:600 12px Manrope;outline:none}.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px #9be36b88}.top-actions,.head-actions{display:flex;gap:9px}.btn{border:1px solid transparent;border-radius:8px;padding:10px 14px;font:700 11px Manrope;cursor:pointer;transition:.18s}.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}.btn-primary{background:var(--green);color:#152015}.btn-quiet{background:#ffffff08;border-color:#ffffff12;color:var(--text)}.btn-outline{background:transparent;border-color:#536557;color:var(--text)}main{padding:42px 0 20px}.intro{display:flex;align-items:end;justify-content:space-between;margin-bottom:26px}.eyebrow{font:500 9px 'DM Mono',monospace;letter-spacing:.18em;color:var(--green);margin-bottom:9px}.intro h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.055em;line-height:1.05;margin:0}.intro h1 em{font-style:normal;color:var(--green)}.intro p{color:var(--muted);font-size:13px;margin:12px 0 0;max-width:540px;line-height:1.7}.intro-chip{font:10px 'DM Mono';color:var(--muted);border:1px solid var(--line);padding:9px 12px;border-radius:20px;margin-bottom:5px}.intro-chip span{color:var(--green);margin-right:6px}.panel{background:linear-gradient(145deg,#1b271e,#172019);border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 40px #00000014}.transport{padding:18px 20px 13px}.transport-main{display:flex;align-items:center;gap:15px}.play-button{width:42px;height:42px;border:0;border-radius:11px;background:var(--green);color:#142014;font-size:16px;cursor:pointer}.icon-button{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:#ffffff08;color:var(--text);cursor:pointer}.transport-meta{display:flex;flex-direction:column;gap:4px;min-width:145px}.transport-meta strong{font:10px 'DM Mono';letter-spacing:.12em;color:var(--green)}.transport-meta span,.muted-note{font-size:10px;color:var(--muted)}.transport-divider{height:37px;width:1px;background:var(--line);margin:0 8px}.control-group{display:flex;flex-direction:column;gap:6px;min-width:112px}.control-group>span,.sound-options label{font:9px 'DM Mono';letter-spacing:.12em;color:var(--muted)}.number-control{display:flex;align-items:center;gap:10px}.number-control button{background:#ffffff0b;color:var(--text);border:1px solid var(--line);border-radius:5px;width:22px;height:22px;cursor:pointer}.number-control strong{font:17px 'DM Mono';min-width:30px;text-align:center}.control-group>small{font:8px 'DM Mono';color:#718174}.range-line{display:flex;align-items:center;gap:8px}.range-line input{width:92px}.range-line b,.sound-options b{font:10px 'DM Mono';color:var(--green);min-width:30px}input[type=range]{accent-color:var(--green);cursor:pointer}.transport-bottom{border-top:1px solid #ffffff0d;margin-top:14px;padding-top:11px;display:flex;justify-content:space-between;align-items:center}.meter{display:flex;align-items:center;gap:12px;font:9px 'DM Mono';color:var(--muted)}.meter-track{width:160px;height:4px;background:#334137;border-radius:4px;overflow:hidden}.meter-track i{display:block;width:0;height:100%;background:var(--green);transition:width .1s}.transport-hint{font-size:9px;color:#708073}.workspace{margin-top:35px}.section-head,.panel-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}.section-head h2,.panel-title h2,.dialog-head h2{font-size:19px;letter-spacing:-.04em;margin:0}.section-head .eyebrow,.panel-title .eyebrow{margin-bottom:5px}.sequencer{overflow:hidden}.grid-head{display:grid;grid-template-columns:190px 1fr 92px;align-items:center;padding:13px 16px;background:#ffffff05;border-bottom:1px solid var(--line)}.track-heading{font:9px 'DM Mono';letter-spacing:.13em;color:var(--muted)}.steps-heading{display:grid;grid-template-columns:repeat(16,minmax(12px,1fr));gap:5px}.steps-heading span{text-align:center;font:9px 'DM Mono';color:#718174}.steps-heading span:nth-child(4n+1){color:var(--green)}#tracks{padding:0 16px}.track-row{display:grid;grid-template-columns:190px 1fr 92px;align-items:center;min-height:58px;border-bottom:1px solid #ffffff0b;gap:0}.track-row:last-child{border-bottom:0}.track-info{display:flex;align-items:center;gap:10px;min-width:0}.track-select{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--text);padding:5px 0;text-align:left;cursor:pointer;min-width:0}.track-select.selected .track-name{color:var(--green)}.track-icon{width:29px;height:29px;display:grid;place-items:center;background:#29392c;border:1px solid #405343;border-radius:7px;color:var(--green);font-size:14px;flex:none}.track-name{display:block;font-size:11px;font-weight:800}.track-desc{display:block;color:#78877b;font-size:9px;margin-top:3px}.steps{display:grid;grid-template-columns:repeat(16,minmax(12px,1fr));gap:5px}.step{height:29px;border:1px solid #334438;border-radius:4px;background:#243128;cursor:pointer;position:relative;transition:.1s}.step:nth-child(4n+1){margin-left:2px}.step.active{background:#85c85c;border-color:#a9ee7d;box-shadow:inset 0 -3px #5b9b3e}.step.playhead{outline:2px solid #f1b36b;outline-offset:1px;z-index:1}.step:hover{border-color:var(--green)}.level{display:flex;align-items:center;gap:7px;padding-left:12px}.level input{width:55px;min-width:0}.level small{font:9px 'DM Mono';color:var(--muted);width:23px}.sequencer-foot{display:flex;gap:22px;padding:12px 16px;border-top:1px solid #ffffff0b;font:9px 'DM Mono';color:var(--muted)}.sequencer-foot span{display:flex;align-items:center;gap:6px}.legend-active,.legend-play{width:8px;height:8px;border-radius:2px;background:#85c85c}.legend-play{background:var(--orange)}.bottom-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:15px;margin-top:16px}.sound-panel,.export-panel{padding:18px}.pill{font:9px 'DM Mono';color:var(--green);border:1px solid #476344;padding:5px 8px;border-radius:20px}.sound-controls{display:flex;align-items:center;gap:12px;margin:16px 0}.sound-icon{width:43px;height:43px;border-radius:10px;background:#2a3a2d;display:grid;place-items:center;color:var(--green);font-size:22px}.sound-info{display:flex;flex-direction:column;gap:4px;flex:1}.sound-info strong{font-size:12px}.sound-info span{font-size:10px;color:var(--muted)}.sound-options{display:grid;grid-template-columns:1fr 1fr;gap:22px}.sound-options label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.sound-options input{width:100%}.muted-note{line-height:1.6;margin:13px 0 0}.export-symbol{font-size:23px;color:var(--green)}.export-panel p{font-size:11px;line-height:1.7;color:var(--muted);max-width:450px;margin:16px 0}.export-panel code{color:var(--green);font-size:10px}.export-actions{display:flex;gap:9px}.export-foot{border-top:1px solid #ffffff10;margin-top:15px;padding-top:11px;color:#748276;font-size:9px;line-height:1.5}footer{display:flex;justify-content:space-between;padding:27px 0 10px;color:#718074;font:9px 'DM Mono';letter-spacing:.04em}footer span:first-child{color:var(--text);font-weight:500}dialog{background:#1b281e;color:var(--text);border:1px solid #435846;border-radius:14px;padding:22px;width:min(440px,calc(100% - 30px));box-shadow:0 20px 80px #000b}dialog::backdrop{background:#050906c9;backdrop-filter:blur(4px)}.dialog-head{display:flex;justify-content:space-between;align-items:start}.dialog-head h2{font-size:21px}.dialog-head+.dialog-head{margin-bottom:10px}dialog p{font-size:11px;color:var(--muted);line-height:1.6;margin:15px 0}.export-choice{width:100%;display:flex;align-items:center;gap:12px;padding:13px;background:#ffffff08;border:1px solid var(--line);border-radius:9px;color:var(--text);text-align:left;margin-top:9px;cursor:pointer}.export-choice:hover{border-color:var(--green)}.choice-icon{width:35px;height:35px;display:grid;place-items:center;background:#2b3c2e;color:var(--green);border-radius:7px;font:14px 'DM Mono'}.export-choice span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:4px}.export-choice b{font-size:11px}.export-choice small{font-size:9px;color:var(--muted)}#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#d4f8bc;color:#172315;padding:10px 16px;border-radius:8px;font-size:11px;font-weight:800;pointer-events:none;transition:.2s;z-index:10}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.app-shell{padding:0 20px}.grid-head,.track-row{grid-template-columns:145px 1fr 65px}.track-desc{display:none}.steps,.steps-heading{gap:3px}.step{height:25px}.level{padding-left:6px}.level input{width:40px}.transport-main{flex-wrap:wrap}.transport-divider{display:none}.bottom-grid{grid-template-columns:1fr}.project-name{display:none}}
+@media(max-width:600px){.app-shell{padding:0 12px}.topbar{height:65px;gap:8px}.brand{font-size:11px}.brand small{display:none}.top-actions{gap:5px}.top-actions .btn{padding:8px;font-size:10px}.intro{display:block;padding-top:10px}.intro-chip{display:inline-block;margin-top:14px}.transport{padding:13px}.transport-main{gap:9px}.transport-meta{min-width:105px}.control-group{min-width:90px}.range-line input{width:60px}.transport-bottom{gap:10px}.meter-track{width:75px}.transport-hint{display:none}.section-head{align-items:start;gap:12px;flex-direction:column}.head-actions{flex-wrap:wrap}.grid-head,.track-row{grid-template-columns:88px minmax(0,1fr)}.grid-head .level-heading,.track-row .level{display:none}.track-name{font-size:9px}.track-icon{width:25px;height:25px}.track-select{gap:5px}.steps,.steps-heading{gap:2px}.step{height:22px;border-radius:3px}.grid-head{padding:11px 8px}.track-row{min-height:48px;padding:0 8px}#tracks{padding:0 8px}.steps-heading span{font-size:7px}.sequencer-foot{gap:10px;font-size:8px}.sound-panel,.export-panel{padding:14px}footer{font-size:8px;gap:8px;flex-wrap:wrap}.sound-options{gap:12px}}
+
+.engine-switch{display:flex;align-items:center;gap:13px;flex-wrap:wrap;padding:12px 0 4px;border-top:1px solid #ffffff0c}
+.engine-label,.version-picker{font:9px 'DM Mono';letter-spacing:.12em;color:var(--muted)}
+.engine-options{display:flex;gap:4px;padding:3px;border-radius:8px;background:#0e160f;border:1px solid var(--line)}
+.engine-option{background:transparent;border:0;border-radius:6px;padding:8px 11px;color:var(--muted);font:700 10px Manrope;cursor:pointer}
+.engine-option.active{background:var(--green);color:#142014}
+.version-picker{display:flex;align-items:center;gap:7px;margin-left:auto}
+.version-picker select{background:#202e23;border:1px solid var(--line);color:var(--text);padding:7px 8px;border-radius:6px;font:10px 'DM Mono'}
+.engine-note{font-size:9px;color:#829386;margin:6px 0 3px;min-height:13px}
+@media(max-width:600px){.engine-switch{gap:8px}.engine-label{width:100%}.engine-options{flex:1}.engine-option{flex:1;padding:8px 5px}.version-picker{margin-left:0}}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NoteBlock Studio home">
+        <span class="brand-mark">♫</span><span>NOTE<span class="brand-accent">BLOCK</span> <small>STUDIO</small></span>
+      </a>
+      <div class="project-name"><span class="live-dot"></span><input id="projectName" aria-label="Project name" value="Untitled Minecraft Tune"></div>
+      <div class="top-actions">
+        <button class="btn btn-quiet" id="newBtn">New</button>
+        <button class="btn btn-quiet" id="saveBtn">Save</button>
+        <button class="btn btn-primary" id="exportBtn">Export <span>↓</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <div class="eyebrow">MUSIC MAKER / MINECRAFT INSPIRED</div>
+          <h1>Make something <em>blocky.</em></h1>
+          <p>Build a beat, layer note-block inspired sounds, and turn your pattern into a Minecraft command file.</p>
+        </div>
+        <div class="intro-chip"><span>●</span> Runs in your browser</div>
+      </section>
+
+      <section class="transport panel">
+        <div class="transport-main">
+          <button id="playBtn" class="play-button" aria-label="Play"><span id="playIcon">▶</span></button>
+          <button id="stopBtn" class="icon-button" aria-label="Stop">■</button>
+          <div class="transport-meta"><strong id="statusText">READY TO PLAY</strong><span>16-step pattern · 4 bars view</span></div>
+          <div class="transport-divider"></div>
+          <label class="control-group tempo-control"><span>TEMPO</span><div class="number-control"><button data-step="-5" id="tempoDown">−</button><strong id="tempoValue">120</strong><button data-step="5" id="tempoUp">+</button></div><small>BPM</small></label>
+          <label class="control-group"><span>SWING</span><div class="range-line"><input id="swing" type="range" min="0" max="60" value="0"><b id="swingValue">0%</b></div></label>
+          <label class="control-group master"><span>MASTER</span><div class="range-line"><input id="master" type="range" min="0" max="100" value="75"><b id="masterValue">75%</b></div></label>
+        </div>
+        <div class="transport-bottom"><div class="meter"><span id="barCount">BAR 01</span><div class="meter-track"><i id="progress"></i></div><span id="stepCount">STEP 01 / 16</span></div><div class="transport-hint">TIP: Click a cell to toggle a note</div></div>
+      </section>
+
+      <section class="workspace">
+        <div class="section-head">
+          <div><div class="eyebrow">YOUR ARRANGEMENT</div><h2>Step sequencer</h2></div>
+          <div class="head-actions">
+            <button class="btn btn-quiet" id="clearBtn">Clear</button>
+            <button class="btn btn-quiet" id="randomBtn">✦ Randomize</button>
+            <button class="btn btn-primary" id="starterBtn">Load starter beat</button>
+          </div>
+        </div>
+        <div class="sequencer panel">
+          <div class="grid-head"><div class="track-heading">TRACK / SOUND</div><div class="steps-heading" id="stepHeaders"></div><div class="track-heading level-heading">LEVEL</div></div>
+          <div id="tracks"></div>
+          <div class="sequencer-foot"><span><i class="legend-active"></i> Active step</span><span><i class="legend-play"></i> Playhead</span><span>16 steps = 1 bar</span></div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel sound-panel">
+          <div class="panel-title"><div><div class="eyebrow">SOUND DESIGN</div><h2>Selected instrument</h2></div><span class="pill" id="selectedPill">KICK</span></div>
+          <div class="engine-switch">
+            <span class="engine-label">AUDIO ENGINE</span>
+            <div class="engine-options" role="group" aria-label="Audio engine">
+              <button class="engine-option active" id="genericEngine" type="button">Studio synth</button>
+              <button class="engine-option" id="minecraftEngine" type="button">Minecraft sounds</button>
+            </div>
+            <label class="version-picker">VERSION
+              <select id="mcVersion" aria-label="Minecraft sound version">
+                <option value="26.2" selected>26.2</option><option value="26.1">26.1</option><option value="1.21.11">1.21.11</option>
+              </select>
+            </label>
+          </div>
+          <div class="engine-note" id="engineNote">Using synthesized studio sounds.</div>
+          <div class="sound-controls">
+            <div class="sound-icon" id="soundIcon">▰</div>
+            <div class="sound-info"><strong id="soundName">Deep kick</strong><span id="soundDesc">Low punch · bass drum inspired</span></div>
+            <button id="previewBtn" class="btn btn-outline">▶ Preview</button>
+          </div>
+          <div class="sound-options">
+            <label>Pitch <b id="pitchValue">0 st</b><input id="pitch" type="range" min="-12" max="12" value="0"></label>
+            <label>Decay <b id="decayValue">50%</b><input id="decay" type="range" min="10" max="100" value="50"></label>
+          </div>
+          <p class="muted-note">Sound controls affect the selected track. Audio is synthesized locally; no Minecraft assets are included.</p>
+        </article>
+        <article class="panel export-panel">
+          <div class="panel-title"><div><div class="eyebrow">TAKE IT IN-GAME</div><h2>Export your pattern</h2></div><span class="export-symbol">↗</span></div>
+          <p>Download your arrangement as a project file or generate a Minecraft function with <code>/playsound</code> commands.</p>
+          <div class="export-actions"><button id="jsonBtn" class="btn btn-outline">Project JSON</button><button id="mcBtn" class="btn btn-primary">Minecraft datapack</button></div>
+          <div class="export-foot">Works with Minecraft Java Edition. Edit the generated sound IDs to match your resource pack if needed.</div>
+        </article>
+      </section>
+      <footer><span>NOTE<span class="brand-accent">BLOCK</span> STUDIO</span><span>Made for curious builders. Save often.</span><span>v2.0 · Offline ready</span></footer>
+    </main>
+  </div>
+
+  <dialog id="exportDialog">
+    <div class="dialog-head"><div><div class="eyebrow">EXPORT OPTIONS</div><h2>Take your tune with you</h2></div><button class="icon-button" id="closeDialog">×</button></div>
+    <p>Choose a format. Your project stays on this device unless you export it.</p>
+    <button class="export-choice" id="dialogJson"><span class="choice-icon">{ }</span><span><b>Project file (.json)</b><small>Reopen and continue editing later</small></span><span>→</span></button>
+    <button class="export-choice" id="dialogMc"><span class="choice-icon">⌘</span><span><b>Timed Minecraft datapack (.zip)</b><small>Generate note-block inspired playsound commands</small></span><span>→</span></button>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const instruments = [
+    {id:"kick",name:"Deep kick",short:"KICK",icon:"▰",desc:"Low punch · bass drum inspired",sound:"block.note_block.bass",type:"kick",freq:65},
+    {id:"snare",name:"Snare pop",short:"SNARE",icon:"▤",desc:"Crisp snap · drum inspired",sound:"block.note_block.snare",type:"noise",freq:180},
+    {id:"hat",name:"Closed hat",short:"HI-HAT",icon:"◈",desc:"Bright tick · metallic percussion",sound:"block.note_block.hat",type:"hat",freq:900},
+    {id:"bell",name:"Pling bell",short:"BELL",icon:"♢",desc:"Bright chime · glassy tone",sound:"block.note_block.pling",type:"tone",freq:880},
+    {id:"bass",name:"Bass note",short:"BASS",icon:"◒",desc:"Warm low note · plucked tone",sound:"block.note_block.bass",type:"bass",freq:110},
+    {id:"chime",name:"Chime",short:"CHIME",icon:"✧",desc:"Soft sparkle · high register",sound:"block.note_block.chime",type:"tone",freq:1320},
+    {id:"flute",name:"Flute",short:"FLUTE",icon:"〰",desc:"Airy melody · smooth tone",sound:"block.note_block.flute",type:"flute",freq:523},
+    {id:"bit",name:"Bit crush",short:"BIT",icon:"▦",desc:"Retro pulse · square wave",sound:"block.note_block.bit",type:"bit",freq:330}
+  ];
+  const state = {tempo:120,swing:0,master:75,selected:0,playing:false,step:0,timer:null,pattern:instruments.map(()=>Array(16).fill(false)),levels:instruments.map(()=>80),pitch:0,decay:50,settings:instruments.map(()=>({pitch:0,decay:50})),engine:"generic",mcVersion:"26.2"};
+  let audioCtx=null, masterGain=null, toastTimer=null;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function ensureAudio(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();masterGain=audioCtx.createGain();masterGain.gain.value=state.master/100;masterGain.connect(audioCtx.destination)}if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
+  const mcSamples=["note/bd","note/snare","note/hat","note/bell","note/bassattack","note/icechime","note/flute","note/bit"];
+  function playMinecraftSound(index){
+    const cfg=state.settings[index];
+    const url=`https://assets.mcasset.cloud/${state.mcVersion}/assets/minecraft/sounds/${mcSamples[index]}.ogg`;
+    const audio=new Audio(url); audio.preload="auto";
+    audio.volume=clamp((state.levels[index]/100)*(state.master/100),0,1);
+    audio.playbackRate=Math.pow(2,(cfg.pitch||0)/12); audio.preservesPitch=false;
+    audio.play().catch(()=>toast("Minecraft sound failed to load. Check your connection or choose another version."));
+  }
+  function playSound(index,when=0){if(state.engine==="minecraft"){setTimeout(()=>playMinecraftSound(index),Math.max(0,when*1000));return}const ctx=ensureAudio(),t=ctx.currentTime+when,inst=instruments[index],cfg=state.settings[index],gain=ctx.createGain(),vol=(state.levels[index]/100)*(state.master/100);gain.gain.setValueAtTime(Math.max(.001,vol),t);gain.connect(masterGain);
+    const duration=.08+(cfg.decay/100)*.55, freq=inst.freq*Math.pow(2,(cfg.pitch||0)/12);
+    if(inst.type==="noise"||inst.type==="hat"){const n=Math.floor(ctx.sampleRate*(inst.type==="hat"?.06:duration)),buf=ctx.createBuffer(1,n,ctx.sampleRate),data=buf.getChannelData(0);for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(1-i/n);const src=ctx.createBufferSource();src.buffer=buf;const filter=ctx.createBiquadFilter();filter.type=inst.type==="hat"?"highpass":"bandpass";filter.frequency.value=inst.type==="hat"?6500:1800;src.connect(filter);filter.connect(gain);gain.gain.setValueAtTime(vol,t);gain.gain.exponentialRampToValueAtTime(.001,t+duration);src.start(t);src.stop(t+duration+.01);
+    }else{const osc=ctx.createOscillator();osc.type=inst.type==="bit"?"square":inst.type==="flute"?"sine":inst.type==="bass"?"triangle":"sine";osc.frequency.setValueAtTime(freq,t);if(inst.type==="kick")osc.frequency.exponentialRampToValueAtTime(35,t+.12);gain.gain.setValueAtTime(vol,t);gain.gain.exponentialRampToValueAtTime(.001,t+duration);osc.connect(gain);osc.start(t);osc.stop(t+duration+.02)}
+  }
+  function updateEngineUI(){
+    $("genericEngine").classList.toggle("active",state.engine==="generic");
+    $("minecraftEngine").classList.toggle("active",state.engine==="minecraft");
+    $("engineNote").textContent=state.engine==="minecraft"
+      ? `Using Minecraft note-block audio from MC Assets (${state.mcVersion}). Internet connection required.`
+      : "Using synthesized studio sounds.";
+  }
+  function render(){ $("stepHeaders").innerHTML=Array.from({length:16},(_,i)=>`<span>${i+1}</span>`).join("");$("tracks").innerHTML=instruments.map((inst,r)=>`<div class="track-row"><div class="track-info"><button class="track-select ${r===state.selected?"selected":""}" data-track="${r}"><span class="track-icon">${inst.icon}</span><span><span class="track-name">${inst.short}</span><span class="track-desc">${inst.name}</span></span></button></div><div class="steps">${state.pattern[r].map((on,s)=>`<button class="step ${on?"active":""} ${state.playing&&state.step===s?"playhead":""}" data-row="${r}" data-step="${s}" aria-label="${inst.name}, step ${s+1}, ${on?"on":"off"}"></button>`).join("")}</div><div class="level"><input aria-label="${inst.name} level" data-level="${r}" type="range" min="0" max="100" value="${state.levels[r]}"><small>${state.levels[r]}</small></div></div>`).join("");
+    $("tempoValue").textContent=state.tempo;$("swing").value=state.swing;$("swingValue").textContent=state.swing+"%";$("master").value=state.master;$("masterValue").textContent=state.master+"%";updateSelected();}
+  function updateSelected(){const inst=instruments[state.selected],cfg=state.settings[state.selected];$("selectedPill").textContent=inst.short;$("soundIcon").textContent=inst.icon;$("soundName").textContent=inst.name;$("soundDesc").textContent=inst.desc;$("pitch").value=cfg.pitch;$("pitchValue").textContent=cfg.pitch+" st";$("decay").value=cfg.decay;$("decayValue").textContent=cfg.decay+"%"}
+  function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2100)}
+  function tick(){if(!state.playing)return;const step=state.step;for(let r=0;r<instruments.length;r++)if(state.pattern[r][step])playSound(r);$("barCount").textContent="BAR 01";$("stepCount").textContent=`STEP ${String(step+1).padStart(2,"0")} / 16`;$("progress").style.width=((step+1)/16*100)+"%";state.step=(step+1)%16;render();scheduleNext()}
+  function scheduleNext(){if(!state.playing)return;const base=60000/state.tempo/4;const delay=base*(state.step%2===1?1+state.swing/100:1-state.swing/100);state.timer=setTimeout(tick,delay)}
+  function play(){if(state.playing){pause();return}ensureAudio();state.playing=true;$("playIcon").textContent="Ⅱ";$("statusText").textContent="PLAYING";tick()}
+  function pause(){state.playing=false;clearTimeout(state.timer);$("playIcon").textContent="▶";$("statusText").textContent="PAUSED";render()}
+  function stop(){pause();state.step=0;$("progress").style.width="0%";$("stepCount").textContent="STEP 01 / 16";$("statusText").textContent="READY TO PLAY";render()}
+  function starter(){state.pattern=state.pattern.map(()=>Array(16).fill(false));[0,4,8,12].forEach(s=>state.pattern[0][s]=true);[4,12].forEach(s=>state.pattern[1][s]=true);for(let s=2;s<16;s+=2)state.pattern[2][s]=true;[0,3,6,8,11,14].forEach(s=>state.pattern[4][s]=true);[2,6,10,14].forEach(s=>state.pattern[3][s]=true);[7,15].forEach(s=>state.pattern[5][s]=true);state.pattern[6][0]=true;state.pattern[6][4]=true;state.pattern[6][8]=true;state.pattern[6][12]=true;render();toast("Starter beat loaded")}
+  function blank(){state.pattern=state.pattern.map(()=>Array(16).fill(false));stop();render();toast("New empty pattern")}
+  function randomize(){state.pattern=state.pattern.map((row,r)=>row.map((_,s)=>Math.random()<(r===0?.24:r===2?.5:r===1?.13:.1) && (r!==0||s%4===0 || Math.random()<.15)));render();toast("Fresh pattern generated")}
+  function project(){return {app:"NoteBlock Studio",version:2,name:$("projectName").value,tempo:state.tempo,swing:state.swing,master:state.master,pattern:state.pattern,levels:state.levels,settings:state.settings}}
+  function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+  function exportJSON(){download((safeName()||"noteblock-project")+".json",JSON.stringify(project(),null,2),"application/json");toast("Project JSON exported")}
+  function safeName(){return $("projectName").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+  function crc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++){c^=bytes[i];for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^0xffffffff)>>>0}
+  function makeZip(entries){
+    const enc=new TextEncoder(),local=[],central=[];let offset=0;
+    const u16=n=>[n&255,(n>>>8)&255],u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+    for(const [name,content] of Object.entries(entries)){
+      const nb=enc.encode(name),data=enc.encode(content),crc=crc32(data);
+      const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...nb,...data]);
+      const ch=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nb]);
+      local.push(lh);central.push(ch);offset+=lh.length;
+    }
+    const centralSize=central.reduce((n,b)=>n+b.length,0),count=central.length;
+    const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(count),...u16(count),...u32(centralSize),...u32(offset),...u16(0)]);
+    return new Blob([...local,...central,end],{type:"application/zip"});
+  }
+  function exportMC(){
+    const p=project(),slug=safeName()||"noteblock-song",namespace="noteblock_studio",base=`data/${namespace}/functions/${slug}/`,entries={};
+    const tickDurations=Array.from({length:16},(_,s)=>Math.max(1,Math.round((300/p.tempo)*(s%2===0?1+p.swing/100:1-p.swing/100))));
+    entries["pack.mcmeta"]=JSON.stringify({pack:{pack_format:94,description:`NoteBlock Studio: ${p.name} (timed song datapack)`}},null,2);
+    entries[base+"start.mcfunction"]=`# Start ${p.name}\n# Run: /function ${namespace}:${slug}/start\nfunction ${namespace}:${slug}/step_01\n`;
+    entries[base+"stop.mcfunction"]=Array.from({length:16},(_,s)=>`schedule clear ${namespace}:${slug}/step_${String(s+1).padStart(2,"0")}`).join("\n")+"\n";
+    for(let s=0;s<16;s++){
+      const lines=[`# Step ${s+1} of 16`];
+      for(let r=0;r<8;r++)if(p.pattern[r][s]){
+        const volume=Math.max(.01,(p.levels[r]/100)*(p.master/100)).toFixed(2);
+        const pitch=Math.pow(2,(p.settings?.[r]?.pitch||0)/12).toFixed(3);
+        lines.push(`playsound ${instruments[r].sound} record @a ~ ~ ~ ${volume} ${pitch}`);
+      }
+      if(s<15)lines.push(`# Wait ${tickDurations[s]} game tick(s), including empty/rest steps`, `schedule function ${namespace}:${slug}/step_${String(s+2).padStart(2,"0")} ${tickDurations[s]}t replace`);
+      entries[base+`step_${String(s+1).padStart(2,"0")}.mcfunction`]=lines.join("\n")+"\n";
+    }
+    entries["README.txt"]=`NoteBlock Studio timed song datapack\n\nInstall:\n1. Put this ZIP in your world's datapacks folder and extract it there, keeping pack.mcmeta and the data folder at the datapack root.\n2. Run /reload.\n3. Start: /function ${namespace}:${slug}/start\n4. Stop: /function ${namespace}:${slug}/stop\n\nEvery sequencer step has its own function. Each step schedules the next step after its calculated tick duration, even when that step contains no notes. Empty steps therefore create real rests.\n\nTempo: ${p.tempo} BPM\nSwing: ${p.swing}%\n\nNote: pack.mcmeta currently uses pack_format 94. If your Minecraft version reports an incompatible pack, update pack_format to the value for your exact game version.`;
+    const blob=makeZip(entries),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=slug+"-datapack.zip";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast("Timed Minecraft datapack exported");
+  }
+  function loadProject(data){if(!data||!Array.isArray(data.pattern)||data.pattern.length!==8)throw Error("Invalid project file");state.pattern=data.pattern.map(row=>Array.from({length:16},(_,i)=>!!row[i]));state.tempo=clamp(Number(data.tempo)||120,40,240);state.swing=clamp(Number(data.swing)||0,0,60);state.master=clamp(Number(data.master)||75,0,100);state.levels=Array.from({length:8},(_,i)=>clamp(Number(data.levels?.[i]??80),0,100));state.settings=Array.from({length:8},(_,i)=>({pitch:clamp(Number(data.settings?.[i]?.pitch)||0,-12,12),decay:clamp(Number(data.settings?.[i]?.decay)||50,10,100)}));state.engine=data.engine==="minecraft"?"minecraft":"generic";state.mcVersion=["26.2","26.1","1.21.11"].includes(data.mcVersion)?data.mcVersion:"26.2";$("projectName").value=data.name||"Imported project";$("mcVersion").value=state.mcVersion;updateEngineUI();stop();render();toast("Project loaded")}
+  $("tracks").addEventListener("click",e=>{const cell=e.target.closest(".step");if(cell){const r=+cell.dataset.row,s=+cell.dataset.step;state.pattern[r][s]=!state.pattern[r][s];if(state.pattern[r][s])playSound(r);render();return}const track=e.target.closest("[data-track]");if(track){state.selected=+track.dataset.track;render()}})
+  $("tracks").addEventListener("input",e=>{const el=e.target.closest("[data-level]");if(el){const r=+el.dataset.level;state.levels[r]=+el.value;el.nextElementSibling.textContent=el.value}})
+  $("playBtn").onclick=play;$("stopBtn").onclick=stop;$("tempoDown").onclick=()=>{state.tempo=clamp(state.tempo-5,40,240);render()};$("tempoUp").onclick=()=>{state.tempo=clamp(state.tempo+5,40,240);render()};$("swing").oninput=e=>{state.swing=+e.target.value;$("swingValue").textContent=state.swing+"%"};$("master").oninput=e=>{state.master=+e.target.value;$("masterValue").textContent=state.master+"%";if(masterGain)masterGain.gain.value=state.master/100};
+  $("genericEngine").onclick=()=>{state.engine="generic";updateEngineUI();toast("Studio synth selected")};
+  $("minecraftEngine").onclick=()=>{state.engine="minecraft";updateEngineUI();toast("Minecraft sounds selected")};
+  $("mcVersion").onchange=e=>{state.mcVersion=e.target.value;updateEngineUI()};
+  $("pitch").oninput=e=>{state.settings[state.selected].pitch=+e.target.value;$("pitchValue").textContent=e.target.value+" st"};$("decay").oninput=e=>{state.settings[state.selected].decay=+e.target.value;$("decayValue").textContent=e.target.value+"%"};$("previewBtn").onclick=()=>playSound(state.selected);
+  $("clearBtn").onclick=()=>{state.pattern=state.pattern.map(()=>Array(16).fill(false));render();toast("Pattern cleared")};$("randomBtn").onclick=randomize;$("starterBtn").onclick=starter;$("newBtn").onclick=blank;
+  $("saveBtn").onclick=()=>{localStorage.setItem("noteblock-studio-project",JSON.stringify(project()));toast("Saved in this browser")};
+  $("exportBtn").onclick=()=>$("exportDialog").showModal();$("closeDialog").onclick=()=>$("exportDialog").close();$("jsonBtn").onclick=exportJSON;$("mcBtn").onclick=exportMC;$("dialogJson").onclick=()=>{exportJSON();$("exportDialog").close()};$("dialogMc").onclick=()=>{exportMC();$("exportDialog").close()};
+  $("exportDialog").addEventListener("click",e=>{if(e.target===$("exportDialog"))$("exportDialog").close()});
+  document.addEventListener("keydown",e=>{if(e.target.matches("input"))return;if(e.code==="Space"){e.preventDefault();play()}if(e.key.toLowerCase()==="s"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("saveBtn").click()}});
+  const saved=localStorage.getItem("noteblock-studio-project");if(saved){try{loadProject(JSON.parse(saved));}catch{}}
+  updateEngineUI();render();if(!saved)starter();
+})();
+  </script>
+</body>
+</html>
